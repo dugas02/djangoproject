@@ -19,6 +19,7 @@ from django.urls import path
 from django.urls import include
 
 urlpatterns = [
-    path('polls/', include('polls.urls')),
+    # TODO: Uncomment the following line once the polls app is created
+    # path('polls/', include('polls.urls')),
     path('admin/', admin.site.urls),
 ]

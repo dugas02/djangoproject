@@ -11,8 +11,8 @@ class Article(models.Model):
 
 class Comment(models.Model):
     article = models.ForeignKey(Article, on_delete=models.CASCADE)
+    author = models.CharField(max_length=70)
     text = models.TextField('Comment text')
-    timestamp = models.DateTimeField()
 
     def __str__(self):
-        return self.text
+        return '{}: {}'.format(self.author, self.text)

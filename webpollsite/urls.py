@@ -15,11 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from django.urls import include
+from django.urls import path, include
 
 urlpatterns = [
     # TODO: Uncomment the following line once the polls app is created
     # path('polls/', include('polls.urls')),
+    path('articles/', include(('news.urls','news'), namespace='news')),
     path('admin/', admin.site.urls),
 ]

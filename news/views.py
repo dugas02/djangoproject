@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Article, Comment
 
-# Create articles views.
+# Create articles views function.
 
 def articles(request):
     rows = []
@@ -13,3 +13,20 @@ def articles(request):
         response = HttpResponse('\n'.join(rows))
         response['Content-Type'] = 'text/plain'
         return response
+
+# Implement the articles_detail view function.
+def articles_detail(request, article_id):
+    try:
+        m = Article.objects.get(id = article_id)
+    except Article.DoesNotExist:
+        raise Http404
+
+    rows = [
+        "Title: '{}'".format(m.title,m.timestamp.strftime("%Y-%m-%d %H:%M:%S")),
+        'Text: {}'.format(m.text),
+        '', '-'*30,
+        'Comments:','']
+    rows += ['{}: {}'.format(c.author, c.text) for c in m.comment_set.all()]
+    response = HttpResponse('\n'.join(rows))
+    response['Content-Type'] = 'text/plain'
+    return response

@@ -1,12 +1,11 @@
 
-
-<h1> News Overview</h1>
-
+{% extends "base.html" %}
+{% block title %} News Overview {% endblock %}
+{% block content %}
 {% for m in articles %}
-
 <div class ="container">
     <div class="headline">
-        <div class="title">{{ m.title }}</div>
+        <div class="title">{{ m.title | escape }}</div>
         <div class="timestamp">{{ m.timestamp | date:'Y.m.d'}} at
             {{ m.timestamp | time:'H:i:s' }}
         </div>
@@ -17,4 +16,5 @@
         <a href="{% url 'news:articles_detail' m.id %}">Details</a>
     </div>
 </div>
-{% endfor %}    
+{% endfor %}
+{% endblock %}

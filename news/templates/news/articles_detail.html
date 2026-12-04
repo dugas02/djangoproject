@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %} Article Details {{ article.id  }}
+{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="headline">
+       Comments
+    </div>
+    {% if article.comment_set.count %}
+     <table>
+        {% for c in article.comment_set.all %}
+        <tr class="comment-line">
+            <td class="column-header">{{ c.author | escape }}</td>
+            <td>{{ c.text | escape | linebreaksbr }}</td>
+        </tr>
+        {% endfor %}   
+     </table>
+     {% else %}
+     <p>No comments yet.</p>
+     {% endif %}
+    <div class="link_bottom">
+        <a href="{% url 'news:articles' %}">Back to Articles</a>
+    </div>
+    <div class="container">
+        <div class="headline"> New Comment </div>
+        <span class="error">{{ error}}</span>
+        <form action="{% url 'news:articles_detail' article.id %}" method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <input type="hidden" name="save_comment" value="1">
+            </div>
+            <table class="form-row">
+                <tr class="comment line">
+                    <td class="column identifier">Your name:</td>
+                    <td><input type="text" name="visitor_name" value="{{ visitor_name }}"></td>
+                </tr>
+                <tr class="comment line">
+                    <td class="column identifier">Your comment:</td>
+                    <td>
+                        <textarea name="comment_text">{{ comment_text }}</textarea></td>
+                </tr>    
+            </table>
+            <div class="form-row">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

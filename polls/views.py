@@ -4,5 +4,5 @@ from django.http import HttpResponse
 
 # Create an index view page.
 
-def index(request):
+def polls(request):
     return HttpResponse("Hello, world. You're at the polls index.")

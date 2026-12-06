@@ -37,8 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_extensions',
-    'polls',
-    'news'
+    'polls.apps.PollsConfig',
+    'news.apps.NewsConfig',
     ]
 
 MIDDLEWARE = [

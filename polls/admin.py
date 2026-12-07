@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Question, Choice
+
+# Registering the Question and Choice models with the admin site.      
+
+admin.site.register(Question)
